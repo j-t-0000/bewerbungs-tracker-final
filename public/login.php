@@ -15,35 +15,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $csrfToken = $_POST['csrf_token'] ?? '';
-
+    
+    // E-Mail validieren
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Ungültige Anmeldedaten.';
     }
+    
+    // Passwort validieren
     if (empty($password)) {
         $errors[] = 'Ungültige Anmeldedaten.';
-
-        if (!verifyCsrfToken($csrfToken)) {
+    }
+    
+    // CSRF validieren
+    if (!verifyCsrfToken($csrfToken)) {
+        $errors[] = 'Ungültige Anmeldedaten.';
+    }
+    
+    // Wenn keine Fehler, dann DB-Query
+    if (empty($errors)) {
+        $stmt = $pdo->prepare("SELECT user_id, email, password_hash FROM users WHERE email = :email LIMIT 1");
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch();
+        
+        if ($user && password_verify($password, $user['password_hash'])) {
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = $user['user_id'];
+            $_SESSION['user_email'] = $user['email'];
+            header('Location: dashboard.php');
+            exit;
+        } else {
             $errors[] = 'Ungültige Anmeldedaten.';
-        }
-
-        if (!verifyCsrfToken($csrfToken)) {
-            $errors[] = 'Ungültige Anmeldedaten.';
-        }
-
-        if (empty($errors)) {
-            $stmt = $pdo->prepare("SELECT user_id, email, password_hash FROM users WHERE email = :email LIMIT 1");
-            $stmt->execute([':email' => $email]);
-            $user = $stmt->fetch();
-
-            if ($user && password_verify($password, $user['password_hash'])) {
-                session_regenerate_id(true);
-                $_SESSION['user_id'] = $user['user_id'];
-                $_SESSION['user_email'] = $user['email'];
-                header('Location: dashboard.php');
-                exit;
-            } else {
-                $errors[] = 'Ungültige Anmeldedaten.';
-            }
         }
     }
 }
