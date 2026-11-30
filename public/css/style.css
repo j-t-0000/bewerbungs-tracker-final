@@ -1,0 +1,739 @@
+/* public/css/style.css */
+
+:root {
+    /* Neue Farbpalette (wie angefordert) */
+    --palette-1: #C6D1D4;
+    --palette-2: #89B3DB;
+    --palette-3: #A79D9D;
+    --palette-4: #C38777;
+    --palette-5: #797977;
+    --palette-6: #46586C;
+    --palette-7: #745046;
+
+    /* Primärfarben (funktional abgeleitet) */
+    --color-primary: var(--palette-6);       /* #46586C: Bester Kontrast für Buttons/Text */
+    --color-primary-hover: #354454;          /* Abgedunkeltes Palette-6 für Hover-Effekte */
+    --color-primary-light: var(--palette-1); /* #C6D1D4: Für leichte Akzente und Fokus */
+
+    /* Neutrale Farben */
+    --color-bg: #f4f6f8;                     /* Sehr helles Grau, harmoniert mit Palette-1 */
+    --color-surface: #ffffff;                /* Weiß für Karten und Formulare */
+    --color-text: var(--palette-6);          /* #46586C: Haupttext */
+    --color-text-muted: var(--palette-5);    /* #797977: Nebentext */
+    --color-border: var(--palette-1);        /* #C6D1D4: Rahmen */
+
+    /* Semantische Farben (auf die Palette abgestimmt & barrierearm) */
+    --color-success: #3d6b5a;                /* Gedämpftes Grün, das zum Gesamtbild passt */
+    --color-success-bg: #e8f4f0;
+    --color-error: #8a5a4c;                  /* Abgedunkeltes Palette-4 für lesbaren Text */
+    --color-error-bg: rgba(195, 135, 119, 0.15); /* Helles Palette-4 für Hintergründe */
+
+    /* Typografie & Abstände */
+    --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --radius: 6px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+/* Basis-Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Verhindert horizontalen Scroll der gesamten Seite */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: var(--spacing-lg);
+}
+
+/* Links */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Alert-Klassen */
+.alert {
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid transparent;
+}
+
+.alert-error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.alert-success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+/* Buttons */
+button,
+.btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-print {
+    background-color: var(--palette-4);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--color-primary-hover);
+    text-decoration: none;
+}
+
+/* Löschen-Button */
+.btn-delete {
+    background: none;
+    color: var(--color-error);
+    text-decoration: underline;
+    padding: 0;
+}
+
+.btn-delete:hover {
+    color: #6d463b; /* Noch dunklere Abstufung von Palette-4 für Hover */
+    background: none;
+}
+
+/* Basis-Formular-Styles */
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+/* Header & Navigation */
+.site-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-md) var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-radius: var(--radius);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+.main-nav a {
+    margin-left: var(--spacing-md);
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Auth-Seiten (Login & Register) */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-card {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h1 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.auth-card form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.auth-card form input {
+    margin-bottom: var(--spacing-md);
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: var(--spacing-md);
+    font-size: 0.9rem;
+}
+
+/* Formulare */
+form label {
+    display: block;
+    margin-top: var(--spacing-md);
+    font-weight: 500;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+    max-width: 500px;
+}
+
+form button {
+    margin-top: var(--spacing-lg);
+    margin-right: var(--spacing-sm);
+}
+
+/* Secondary Button (z.B. für Abbrechen) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+}
+
+/* Tabellen */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.data-table th {
+    background-color: var(--color-bg);
+    font-weight: 600;
+}
+
+/* Burger Menu Button (Standardmäßig versteckt auf Desktop) */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 100;
+}
+
+.burger-menu span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+/* Wenn das Menü aktiv ist: Burger wird zum X */
+.burger-menu.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav a {
+        margin-left: 0;
+        padding: var(--spacing-sm) var(--spacing-md);
+        background-color: var(--color-primary-light);
+        border-radius: var(--radius);
+        text-align: center;
+        display: block;
+        width: 100%;
+    }
+
+    .main-nav a:hover {
+        background-color: var(--color-primary);
+        color: white;
+        text-decoration: none;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: var(--spacing-md) 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+    }
+
+    .data-table {
+        min-width: 600px;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* =========================================
+   PRINT CSS (Druckansicht / PDF-Export)
+   ========================================= */
+@media print {
+    .site-header, 
+    .site-footer, 
+    .burger-menu, 
+    .btn, 
+    button, 
+    .actions,
+    .print-actions,
+    .alert {
+        display: none !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10pt;
+        line-height: 1.3;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .site-main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        font-size: 14pt;
+        margin-bottom: 10pt;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+        border: none;
+        width: 100%;
+    }
+
+    .data-table {
+        width: 100% !important;
+        border-collapse: collapse;
+        min-width: 0 !important;
+        box-shadow: none;
+        table-layout: fixed;
+    }
+
+    .data-table th, 
+    .data-table td {
+        border: 1px solid #000000;
+        padding: 3pt 4pt;
+        color: #000000;
+        font-size: 9pt;
+        word-wrap: break-word;
+    }
+
+    .data-table th:last-child, 
+    .data-table td:last-child {
+        display: none !important;
+    }
+
+    .data-table th:nth-child(1), 
+    .data-table td:nth-child(1) { width: 15%; }
+    .data-table th:nth-child(2), 
+    .data-table td:nth-child(2) { width: 25%; }
+    .data-table th:nth-child(3), 
+    .data-table td:nth-child(3) { width: 30%; }
+    .data-table th:nth-child(4), 
+    .data-table td:nth-child(4) { width: 30%; }
+
+    tr, h2, h3, section {
+        page-break-inside: avoid;
+    }
+
+    h2, h3 {
+        page-break-after: avoid;
+        margin-top: 10pt;
+    }
+}
+
+/* Status Badges (an die neue Palette angepasst) */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-beworben { background-color: rgba(137, 179, 219, 0.25); color: var(--palette-6); } /* Palette-2 */
+.badge-pruefung { background-color: rgba(167, 157, 157, 0.25); color: #5a5252; } /* Palette-3 */
+.badge-absage   { background-color: rgba(195, 135, 119, 0.2); color: #8a5a4c; } /* Palette-4 */
+.badge-zusage   { background-color: rgba(61, 107, 90, 0.15); color: #2d5a4a; } /* Success-Farbe */
+.badge-default  { background-color: rgba(198, 209, 212, 0.3); color: var(--palette-5); } /* Palette-1 */
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    margin-top: var(--spacing-lg);
+}
+
+.empty-state h3 {
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.2rem;
+}
+
+.empty-state p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1rem;
+}
+
+.empty-state .btn {
+    display: inline-block;
+    margin-top: var(--spacing-md);
+}
+
+/* Formular-Hinweise Passwort min Länge*/
+.form-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: -12px;
+    margin-bottom: var(--spacing-md);
+}
+
+.muted {
+    color: var(--color-text-muted);
+}
+
+.research-intro {
+    margin-bottom: var(--spacing-md);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.toolbar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.filter-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, minmax(140px, 1fr));
+    gap: var(--spacing-sm);
+    align-items: end;
+}
+
+.filter-grid input,
+.filter-grid select {
+    max-width: none;
+    margin-bottom: 0;
+}
+
+.filter-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.sort-link {
+    color: inherit;
+    font-weight: 600;
+}
+
+.sort-link:hover {
+    text-decoration: underline;
+}
+
+.ihk-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    background: #fff2c2;
+    color: #7c5b00;
+    border: 1px solid #f0de9a;
+}
+
+.rating-pill {
+    display: inline-block;
+    min-width: 54px;
+    text-align: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background-color: var(--palette-1);
+    color: var(--palette-6);
+    font-weight: 700;
+}
+
+.action-sep {
+    display: inline-block;
+    margin: 0 6px;
+    color: var(--color-text-muted);
+}
+
+/* Praktikumsliste: bei schmalen Viewports horizontal scrollen statt Inhalte abzuschneiden */
+.research-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin: var(--spacing-md) 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.research-table {
+    width: 100%;
+    min-width: 1120px;
+    margin: 0;
+}
+
+.research-table th:last-child,
+.research-table td[data-label="Aktionen"] {
+    min-width: 220px;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 740px) {
+    .toolbar > div {
+        width: 100%;
+    }
+
+    .toolbar > div .btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .filter-actions .btn,
+    .filter-actions button {
+        width: 100%;
+    }
+
+    .research-table-wrapper {
+        border: none;
+        overflow: visible;
+    }
+
+    .research-table {
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .research-table thead {
+        display: none;
+    }
+
+    .research-table tbody,
+    .research-table tr,
+    .research-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .research-table tr {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        margin-bottom: var(--spacing-md);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .research-table td {
+        border-bottom: 1px solid var(--color-border);
+        padding: 10px var(--spacing-md);
+    }
+
+    .research-table td:last-child {
+        border-bottom: 0;
+    }
+
+    .research-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .research-table td[data-label="Aktionen"] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .research-table td[data-label="Aktionen"]::before {
+        width: 100%;
+    }
+
+    .research-table td[data-label="Aktionen"] form {
+        display: inline-flex !important;
+    }
+}
