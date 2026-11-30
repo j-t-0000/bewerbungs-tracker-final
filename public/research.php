@@ -170,8 +170,8 @@ function sortIndicator(string $field, string $current): string
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<h2>Praktikumsliste Fachinformatiker Systemintegration (FIAE/FISI)</h2>
-<p class="research-intro muted">Rechercheliste fuer Stellen im Raum Mannheim Kaefertal. Distanzwerte sind grobe Richtwerte und koennen von der echten Pendelzeit abweichen.</p>
+<h2>Praktikumsliste Fachinformatiker Systemintegration (FIA/FISI)</h2>
+<p class="research-intro muted">Rechercheliste für Stellen im Raum Mannheim Käfertal. Distanzwerte sind grobe Richtwerte und können von der echten Pendelzeit abweichen.</p>
 
 <?php if ($success_msg !== ''): ?>
     <div class="alert alert-success">
@@ -226,7 +226,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="filter-actions">
             <button type="submit">Filtern</button>
-            <a class="btn btn-secondary" href="research.php">Zuruecksetzen</a>
+            <a class="btn btn-secondary" href="research.php">Zurücksetzen</a>
         </div>
     </form>
 </section>
