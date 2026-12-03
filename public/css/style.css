@@ -584,6 +584,26 @@ form button {
     margin-top: var(--spacing-md);
 }
 
+.inline-action-form {
+    display: inline;
+}
+
+.btn-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--color-primary);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    background: none;
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
 .sort-link {
     color: inherit;
     font-weight: 600;
@@ -598,9 +618,37 @@ form button {
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.ihk-badge--approved {
+    background: rgba(61, 107, 90, 0.15);
+    color: #2d5a4a;
+    border: 1px solid rgba(61, 107, 90, 0.35);
+}
+
+.ihk-badge--pending {
     background: #fff2c2;
     color: #7c5b00;
     border: 1px solid #f0de9a;
+}
+
+.ihk-badge--open {
+    background: rgba(195, 135, 119, 0.2);
+    color: #8a5a4c;
+    border: 1px solid rgba(195, 135, 119, 0.45);
+}
+
+.ihk-badge--not-relevant {
+    background: rgba(137, 179, 219, 0.25);
+    color: var(--palette-6);
+    border: 1px solid rgba(137, 179, 219, 0.55);
+}
+
+.ihk-badge--default {
+    background: rgba(198, 209, 212, 0.3);
+    color: var(--palette-5);
+    border: 1px solid rgba(121, 121, 119, 0.35);
 }
 
 .rating-pill {
@@ -642,6 +690,11 @@ form button {
 .research-table td[data-label="Aktionen"] {
     min-width: 220px;
     white-space: nowrap;
+}
+
+.research-table td[data-label="Aktionen"] form button {
+    margin-top: 0;
+    margin-right: 0;
 }
 
 @media (max-width: 900px) {

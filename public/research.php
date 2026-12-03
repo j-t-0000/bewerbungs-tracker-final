@@ -82,6 +82,7 @@ $ihkStmt->execute([':user_id' => $user_id]);
 $ihkOptions = $ihkStmt->fetchAll();
 
 $success_msg = '';
+$error_msg = '';
 if (isset($_GET['success']) && $_GET['success'] === 'created') {
     $success_msg = 'Eintrag wurde angelegt.';
 } elseif (isset($_GET['success']) && $_GET['success'] === 'updated') {
@@ -94,6 +95,10 @@ if (isset($_GET['success']) && $_GET['success'] === 'created') {
     $imported = filter_input(INPUT_GET, 'imported', FILTER_VALIDATE_INT);
     $skipped = filter_input(INPUT_GET, 'skipped', FILTER_VALIDATE_INT);
     $success_msg = 'Import abgeschlossen: ' . (int)($imported ?? 0) . ' neu, ' . (int)($skipped ?? 0) . ' uebersprungen.';
+}
+
+if (isset($_GET['error']) && $_GET['error'] === 'csrf_failed') {
+    $error_msg = CSRF_ERROR_MESSAGE;
 }
 
 function queryWith(array $overrides): string
@@ -167,6 +172,26 @@ function sortIndicator(string $field, string $current): string
     return '';
 }
 
+function getIhkBadgeClass(string $status): string
+{
+    $normalized = strtolower(trim($status));
+
+    if ($normalized === 'ihk anerkannt') {
+        return 'ihk-badge--approved';
+    }
+    if ($normalized === 'rueckmeldung ausstehend') {
+        return 'ihk-badge--pending';
+    }
+    if ($normalized === 'offen - vorab klaeren') {
+        return 'ihk-badge--open';
+    }
+    if ($normalized === 'nicht ihk relevant') {
+        return 'ihk-badge--not-relevant';
+    }
+
+    return 'ihk-badge--default';
+}
+
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
@@ -176,6 +201,12 @@ require_once __DIR__ . '/../includes/header.php';
 <?php if ($success_msg !== ''): ?>
     <div class="alert alert-success">
         <p><?= htmlspecialchars($success_msg) ?></p>
+    </div>
+<?php endif; ?>
+
+<?php if ($error_msg !== ''): ?>
+    <div class="alert alert-error">
+        <p><?= htmlspecialchars($error_msg) ?></p>
     </div>
 <?php endif; ?>
 
@@ -276,9 +307,19 @@ require_once __DIR__ . '/../includes/header.php';
                         <td data-label="Sektor"><?= htmlspecialchars($lead['sector'] ?? '-') ?></td>
                         <td data-label="Oeffentlicher Dienst"><?= htmlspecialchars($lead['public_service'] ?: '-') ?></td>
                         <td data-label="Stadtwerke / Versorger"><?= htmlspecialchars($lead['utility_company'] ?: '-') ?></td>
-                        <td data-label="IHK-Status"><span class="ihk-badge"><?= htmlspecialchars($lead['ihk_status']) ?></span></td>
+                        <td data-label="IHK-Status">
+                            <span class="ihk-badge <?= getIhkBadgeClass((string)$lead['ihk_status']) ?>">
+                                <?= htmlspecialchars($lead['ihk_status'] ?: '-') ?>
+                            </span>
+                        </td>
                         <td data-label="Rating (1-5)"><span class="rating-pill"><?= (int)$lead['rating'] ?> / 5</span></td>
                         <td data-label="Aktionen">
+                            <form method="POST" action="research_view.php" class="inline-action-form">
+                                <?= csrfField() ?>
+                                <input type="hidden" name="id" value="<?= (int)$lead['lead_id'] ?>">
+                                <button type="submit" class="btn-link">Details</button>
+                            </form>
+                            <span class="action-sep">|</span>
                             <a href="create.php?lead_id=<?= (int)$lead['lead_id'] ?>">Als Bewerbung</a>
                             <span class="action-sep">|</span>
                             <a href="research_edit.php?id=<?= (int)$lead['lead_id'] ?>">Bearbeiten</a>
