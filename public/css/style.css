@@ -480,6 +480,58 @@ form button {
         page-break-after: avoid;
         margin-top: 10pt;
     }
+
+    .research-intro,
+    .filter-card,
+    .toolbar .btn,
+    .toolbar .btn-secondary,
+    .toolbar .btn-print,
+    .sort-link {
+        display: none !important;
+    }
+
+    .toolbar {
+        margin-bottom: 8pt;
+    }
+
+    .research-table {
+        table-layout: auto;
+    }
+
+    .research-table th:nth-child(6),
+    .research-table td:nth-child(6),
+    .research-table th:nth-child(7),
+    .research-table td:nth-child(7) {
+        display: none !important;
+    }
+
+    .research-table th:nth-child(1),
+    .research-table td:nth-child(1) { width: 7%; }
+    .research-table th:nth-child(2),
+    .research-table td:nth-child(2) { width: 27%; }
+    .research-table th:nth-child(3),
+    .research-table td:nth-child(3) { width: 16%; }
+    .research-table th:nth-child(4),
+    .research-table td:nth-child(4) { width: 12%; }
+    .research-table th:nth-child(5),
+    .research-table td:nth-child(5) { width: 16%; }
+    .research-table th:nth-child(8),
+    .research-table td:nth-child(8) { width: 14%; }
+    .research-table th:nth-child(9),
+    .research-table td:nth-child(9) { width: 8%; }
+
+    .research-table td a {
+        color: #000000;
+        text-decoration: none;
+    }
+
+    .rating-pill,
+    .ihk-badge {
+        border: 1px solid #000000;
+        background: transparent !important;
+        color: #000000 !important;
+        padding: 2pt 5pt;
+    }
 }
 
 /* Status Badges (an die neue Palette angepasst) */
@@ -555,6 +607,122 @@ form button {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
+}
+
+.dashboard-counter {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-muted);
+}
+
+.mobile-list {
+    display: none;
+}
+
+.mobile-card-form {
+    margin: 0 0 var(--spacing-sm);
+}
+
+.mobile-card-form button {
+    margin-top: 0;
+}
+
+.mobile-card {
+    display: block;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+button.mobile-card {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-card:hover {
+    text-decoration: none;
+}
+
+.mobile-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin-bottom: 6px;
+}
+
+.mobile-card-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: var(--color-primary);
+}
+
+.mobile-card-date,
+.mobile-card-rank {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.mobile-card-title {
+    margin: 0 0 8px;
+    color: var(--color-text);
+}
+
+.mobile-card-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+.mobile-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mobile-card-cta {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.desktop-table-view {
+    display: block;
+}
+
+.mobile-sort-bar {
+    display: none;
+}
+
+.mobile-sort-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.84rem;
+    text-decoration: none;
+}
+
+.mobile-sort-link:hover {
+    text-decoration: none;
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
 }
 
 .filter-card {
@@ -704,6 +872,22 @@ form button {
 }
 
 @media (max-width: 740px) {
+    .desktop-table-view,
+    .print-actions {
+        display: none !important;
+    }
+
+    .mobile-list {
+        display: block;
+    }
+
+    .mobile-sort-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: var(--spacing-md);
+    }
+
     .toolbar > div {
         width: 100%;
     }

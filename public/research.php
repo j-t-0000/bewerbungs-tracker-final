@@ -195,6 +195,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="toolbar">
     <p><strong><?= count($leads) ?></strong> von <strong><?= $totalLeads ?></strong> Treffern</p>
     <div>
+        <button type="button" class="btn-print" onclick="window.print()">Liste drucken</button>
         <a class="btn btn-secondary" href="research_import.php">CSV Import</a>
         <a class="btn btn-secondary" href="research_seed.php">Starterliste Mannheim importieren</a>
         <a class="btn" href="research_create.php">Neuen Eintrag</a>
@@ -251,7 +252,44 @@ require_once __DIR__ . '/../includes/header.php';
         <a class="btn" href="research_seed.php">Starterliste importieren</a>
     </div>
 <?php else: ?>
-    <div class="table-wrapper research-table-wrapper">
+    <nav class="mobile-sort-bar" aria-label="Sortierung Praktikumsliste">
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('lead_id', $sort)])) ?>">Rang<?= sortIndicator('lead_id', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('company', $sort)])) ?>">Unternehmen<?= sortIndicator('company', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('location', $sort)])) ?>">Ort<?= sortIndicator('location', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('distance_km', $sort)])) ?>">Entfernung<?= sortIndicator('distance_km', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('sector', $sort)])) ?>">Sektor<?= sortIndicator('sector', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('ihk_status', $sort)])) ?>">IHK-Status<?= sortIndicator('ihk_status', $sort) ?></a>
+        <a class="mobile-sort-link" href="?<?= htmlspecialchars(queryWith(['sort' => nextSort('rating', $sort)])) ?>">Rating<?= sortIndicator('rating', $sort) ?></a>
+    </nav>
+
+    <div class="mobile-list mobile-list-research" aria-label="Praktikumsliste mobil">
+        <?php foreach ($leads as $lead): ?>
+            <form method="POST" action="research_view.php" class="mobile-card-form">
+                <?= csrfField() ?>
+                <input type="hidden" name="id" value="<?= (int)$lead['lead_id'] ?>">
+                <button type="submit" class="mobile-card" aria-label="Details zu <?= htmlspecialchars($lead['company']) ?>">
+                    <div class="mobile-card-head">
+                        <h3><?= htmlspecialchars($lead['company']) ?></h3>
+                        <span class="mobile-card-rank">Rang <?= (int)$lead['lead_id'] ?></span>
+                    </div>
+                    <p class="mobile-card-title"><?= htmlspecialchars($lead['location']) ?></p>
+                    <div class="mobile-card-facts">
+                        <span>Distanz: <?= $lead['distance_km'] !== null ? number_format((float)$lead['distance_km'], 1, ',', '.') . ' km' : '-' ?></span>
+                        <span>Sektor: <?= htmlspecialchars($lead['sector'] ?: '-') ?></span>
+                    </div>
+                    <div class="mobile-card-meta">
+                        <span class="ihk-badge <?= getIhkBadgeClass((string)$lead['ihk_status']) ?>">
+                            <?= htmlspecialchars($lead['ihk_status'] ?: '-') ?>
+                        </span>
+                        <span class="rating-pill"><?= (int)$lead['rating'] ?> / 5</span>
+                        <span class="mobile-card-cta">Details ansehen</span>
+                    </div>
+                </button>
+            </form>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="table-wrapper research-table-wrapper desktop-table-view">
         <table class="data-table research-table">
             <thead>
                 <tr>

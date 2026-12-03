@@ -41,6 +41,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <h2>Meine Bewerbungen</h2>
 
+<p class="dashboard-counter">Aktuell erfasst: <strong><?= count($applications) ?></strong> Bewerbung<?= count($applications) === 1 ? '' : 'en' ?>.</p>
+
 <?php if (!empty($success_msg)): ?>
     <div class="alert alert-success">
         <p><?= htmlspecialchars($success_msg) ?></p>
@@ -54,10 +56,28 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="create.php" class="btn">Erste Bewerbung anlegen</a>
     </div>
 <?php else: ?>
+    <div class="mobile-list mobile-list-applications" aria-label="Bewerbungsliste mobil">
+        <?php foreach ($applications as $app): ?>
+            <a class="mobile-card" href="view.php?id=<?= (int)$app['application_id'] ?>" aria-label="Details zu <?= htmlspecialchars($app['company']) ?>">
+                <div class="mobile-card-head">
+                    <h3><?= htmlspecialchars($app['company']) ?></h3>
+                    <span class="mobile-card-date"><?= htmlspecialchars(date('d.m.Y', strtotime($app['apply_date'])), ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+                <p class="mobile-card-title"><?= htmlspecialchars($app['position']) ?></p>
+                <div class="mobile-card-meta">
+                    <span class="badge <?= getStatusBadgeClass($app['current_status']) ?>">
+                        <?= htmlspecialchars($app['current_status']) ?>
+                    </span>
+                    <span class="mobile-card-cta">Details ansehen</span>
+                </div>
+            </a>
+        <?php endforeach; ?>
+    </div>
+
     <div class="print-actions" style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-md);">
         <button type="button" class="btn-print" onclick="window.print()">Tabelle drucken</button>
     </div>
-    <div class="table-wrapper">
+    <div class="table-wrapper desktop-table-view">
         <table class="data-table">
             <thead>
                 <tr>

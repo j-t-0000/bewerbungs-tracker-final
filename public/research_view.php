@@ -23,6 +23,7 @@ if (!verifyCsrfToken($csrfToken)) {
 
 $user_id = $_SESSION['user_id'];
 $leadId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+
 if (!$leadId) {
     header('Location: research.php');
     exit;
