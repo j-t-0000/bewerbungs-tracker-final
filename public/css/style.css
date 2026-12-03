@@ -486,8 +486,19 @@ form button {
     .toolbar .btn,
     .toolbar .btn-secondary,
     .toolbar .btn-print,
-    .sort-link {
+    .mobile-list,
+    .mobile-sort-bar {
         display: none !important;
+    }
+
+    .desktop-table-view {
+        display: block !important;
+    }
+
+    .sort-link {
+        color: #000000 !important;
+        text-decoration: none !important;
+        pointer-events: none;
     }
 
     .toolbar {
