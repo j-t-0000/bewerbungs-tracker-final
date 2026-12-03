@@ -337,7 +337,7 @@ form button {
 }
 
 /* Responsive Anpassungen */
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
     .header-content {
         flex-direction: row;
         justify-content: space-between;
@@ -876,13 +876,13 @@ button.mobile-card {
     margin-right: 0;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
     .filter-grid {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 740px) {
+@media screen and (max-width: 740px) {
     .desktop-table-view,
     .print-actions {
         display: none !important;
@@ -983,5 +983,52 @@ button.mobile-card {
 
     .research-table td[data-label="Aktionen"] form {
         display: inline-flex !important;
+    }
+}
+
+/* Finaler Print-Override: muss nach Mobile-Regeln stehen */
+@media print {
+    .desktop-table-view,
+    .table-wrapper,
+    .research-table-wrapper {
+        display: block !important;
+    }
+
+    .mobile-list,
+    .mobile-sort-bar {
+        display: none !important;
+    }
+
+    .research-table {
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+        border-spacing: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .research-table thead {
+        display: table-header-group !important;
+    }
+
+    .research-table tbody {
+        display: table-row-group !important;
+    }
+
+    .research-table tr {
+        display: table-row !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .research-table th,
+    .research-table td {
+        display: table-cell !important;
+    }
+
+    .research-table td::before {
+        content: none !important;
+        display: none !important;
     }
 }
