@@ -172,25 +172,7 @@ function sortIndicator(string $field, string $current): string
     return '';
 }
 
-function getIhkBadgeClass(string $status): string
-{
-    $normalized = strtolower(trim($status));
-
-    if ($normalized === 'ihk anerkannt') {
-        return 'ihk-badge--approved';
-    }
-    if ($normalized === 'rueckmeldung ausstehend') {
-        return 'ihk-badge--pending';
-    }
-    if ($normalized === 'offen - vorab klaeren') {
-        return 'ihk-badge--open';
-    }
-    if ($normalized === 'nicht ihk relevant') {
-        return 'ihk-badge--not-relevant';
-    }
-
-    return 'ihk-badge--default';
-}
+require_once __DIR__ . '/../includes/functions.php';
 
 require_once __DIR__ . '/../includes/header.php';
 ?>

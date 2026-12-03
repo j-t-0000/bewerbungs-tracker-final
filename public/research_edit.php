@@ -29,6 +29,9 @@ if (!$lead) {
 
 $ihkOptions = [
     'Offen - vorab klaeren',
+    'Verifiziert',
+    'Verifiziert (FISI ausgeschrieben)',
+    'Verifiziert (FISI ausgewählt)',
     'IHK anerkannt',
     'Nicht IHK relevant',
     'Rueckmeldung ausstehend',
@@ -76,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Bitte eine gueltige URL angeben.';
     }
 
-    if (!in_array($ihk_status, $ihkOptions, true)) {
+    if ($ihk_status === '') {
         $ihk_status = 'Offen - vorab klaeren';
     }
 
@@ -157,11 +160,12 @@ require_once __DIR__ . '/../includes/header.php';
     </select>
 
     <label for="ihk_status">IHK-Status</label>
-    <select id="ihk_status" name="ihk_status">
+    <input type="text" id="ihk_status" name="ihk_status" list="ihk-status-options" value="<?= htmlspecialchars($ihkValue) ?>">
+    <datalist id="ihk-status-options">
         <?php foreach ($ihkOptions as $option): ?>
-            <option value="<?= htmlspecialchars($option) ?>" <?= $ihkValue === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
+            <option value="<?= htmlspecialchars($option) ?>"></option>
         <?php endforeach; ?>
-    </select>
+    </datalist>
 
     <label for="rating">Praktikums-Rating (1-5)</label>
     <select id="rating" name="rating">
